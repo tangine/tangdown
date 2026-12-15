@@ -46,3 +46,16 @@ The Go generator accepts Markdown, directories and streams. Encoding a document 
 ## License
 
 MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## Abstract cases
+
+A shared workflow can require a decision from a consumer. Write `` - define the case of `SubmissionPassed` `` in the Cases section. The consumer supplies one ordinary case with the same name in the same package. Check and generate the combined Markdown package. Missing or duplicate implementations block generation.
+
+The Korean form is shown below.
+
+```md
+## tango:사안
+- `제출 통과` 의 경우를 정하라
+```
+
+For a Yongol template, run `yongl check yongol` and `yongl gen yongol artifacts` from the consumer checkout so the two source trees and their Go imports are resolved together. The binary GEUL format currently has no encoding for an abstract case.
