@@ -1,39 +1,47 @@
-# tango
+# TANGO CLI
 
-[![version](https://img.shields.io/badge/version-0.10.0-blue)](https://github.com/toulminhq/tango/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](https://opensource.org/licenses/MIT)
+[Yongol](https://github.com/park-jun-woo/yongol) generates the CLI from [yongol/](yongol/). The [OpenCLI contract](yongol/cli/api/opencli.yaml) defines commands and options. [Features](yongol/cli/features.yaml) connect those commands to TANGO workflows.
 
-TANGEUL is a markdown policy language compiled onto the [toulmin](https://github.com/toulminhq/toulmin) rule engine. A `tango:Cases` block compiles to a toulmin graph and only judges; execution is the ordered `do` statements of an endpoint or trigger body, each conditioned on a case.
+| Workflow | Responsibilities |
+|---|---|
+| [check](yongol/cli/services/check/) | Select document, package tree or Go host validation and report findings |
+| [gen](yongol/cli/services/gen/) | Validate the input, stop on errors and choose package or stream generation |
+| [codec](yongol/cli/services/codec/) | Encode, decode, inspect the AST and list endpoint effects |
 
-This repository holds the TANGEUL toolchain, one folder per language, together with the grammar and diagnostic references they share. Each folder has its own README for installation, usage and API details.
+The sibling `tangocore` repository contains the language engines, grammar and diagnostic references. The logical import `tango/check` binds to `github.com/toulminhq/tangocore/go/pkg/check`. Edit workflow decisions here and engine functions in that package.
+
+## Build
+
+Use a local `yongl` built with the sibling `tangocore/go` module. From this repository, run the following commands. Generation replaces the artifacts directory.
+
+```sh
+yongl check yongol
+yongl gen yongol artifacts
+(cd artifacts/backend && GOWORK=off go build -o ../tango ./cmd/tango)
+./artifacts/tango --help
+./artifacts/tango check md yongol/cli/services
+```
+
+Build the CLI before running the Go integration tests in `../tangocore/go`. They execute `artifacts/tango` directly.
+
+## Examples
+
+```sh
+tango check md policy.md
+tango check custom ./internal
+tango gen policy.md -t go -o generated
+tango encode policy.md -o policy.geul
+tango decode policy.geul --locale ko
+tango ast policy.geul
+tango effects policy.geul endpoint
+```
+
+The Go generator accepts Markdown, directories and streams. Encoding a document containing a `do` step in a `provides` body is still unsupported by the stream format.
 
 > [!IMPORTANT]
 > **Start with the question the application must answer.** For example, “Does this file violate any rule?” can be a parent case. Give each independent reason its own child case and express rebuttals and exceptions where they apply.
 >
 > Before adding a loop, a callback, or new syntax, check whether composing existing cases answers the question. Use `for each` when the workflow needs to act on each item.
->
-> [Worked example for agents](go/MANUAL.md#design-a-judgment-from-the-top-down)
-
-## Languages
-
-| Language | Folder | Contents |
-|---|---|---|
-| Go | [go/](go/) | Reference implementation: parser, validator, evaluator, Go code generator, EN/KO codecs, the `.geul` binary stream, and the `tango` CLI (`tango check md`, `tango check custom`, …). [README](go/README.md) · [한국어](go/README.ko.md) · [MANUAL](go/MANUAL.md) |
-| TypeScript | [ts/](ts/) | Native `tango gen` for Markdown and `tango check custom`. The latter checks TypeScript rule/do functions against the toulmin/ts function contract (reads source with TypeScript compiler API; entry: package.json `bin` `tango`). [README](ts/README.md) · [한국어](ts/README.ko.md) |
-| Python | [py/](py/) | Native `tango gen` for Markdown and `tango check custom`. The latter checks Python rule/do functions against the toulmin/py function contract (reads source with `ast`; entry: `python -m tango`). [README](py/README.md) · [한국어](py/README.ko.md) |
-| C | [c/](c/) | Native `tango gen` for Markdown and `tango check custom`. The latter checks C rule/do functions against the toulmin/c function contract (reads source with a narrow hand parser; entry: `make` → `build/tango`). [README](c/README.md) · [한국어](c/README.ko.md) |
-| Rust | [rust/](rust/) | Native `tango gen` for Markdown and `tango check custom`. The latter checks Rust rule/do functions against the toulmin/rust function contract (reads source with `syn`; entry: cargo bin `tango`). [README](rust/README.md) · [한국어](rust/README.ko.md) |
-
-## Shared references
-
-- [TANGEUL.en.md](TANGEUL.en.md): English grammar reference
-- [TANGEUL.ko.md](TANGEUL.ko.md): Korean grammar reference
-- [DIAGNOSTICS.ko.md](DIAGNOSTICS.ko.md): diagnostic codes and the validation rulebook (Korean)
-
-## Related
-
-- [toulmin](https://github.com/toulminhq/toulmin): the rule engine TANGEUL compiles onto
-- [tangostd](https://github.com/toulminhq/tangostd): standard host functions (rule, do) for TANGO documents
 
 ## License
 

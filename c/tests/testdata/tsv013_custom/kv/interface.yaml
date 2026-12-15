@@ -1,2 +1,0 @@
-ports:
-  - query: SELECT v FROM kv

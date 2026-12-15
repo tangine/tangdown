@@ -1,3 +1,0 @@
-# Test fixtures (Go stub modules under testdata/ and test/stubs/), not product code
-testdata/
-go/test/stubs/

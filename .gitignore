@@ -1,5 +1,3 @@
+artifacts/
 go.work
 go.work.sum
-.tsma/
-session.json
-tsma-results.jsonl
