@@ -32,10 +32,6 @@
 - in case of `invalid input`
   1. `diagnostics contain errors` is a general rule
 
-- in case of `generate packages`
-  1. `directory present` is a general rule
-  2. `markdown extension` is a general rule
-
 ## tango:Provides
 
 - provides `Gen`
@@ -46,5 +42,5 @@
   5. do `core`.`FormatDiagnostics` with {diagnostics: ctx["diagnostics"]} into {lines: ctx["lines"], failed: ctx["failed"]}
   6. do `core`.`RejectDiagnostics` with {lines: ctx["lines"]} when `invalid input`
   7. do `core`.`ReportWarnings` with {lines: ctx["lines"]}
-  8. do `core`.`GeneratePackages` with {path: ctx["path"], directory: ctx["directory"], out: ctx["query"]["out"]} when `generate packages`
+  8. do `core`.`GeneratePackages` with {path: ctx["path"], directory: ctx["directory"], out: ctx["query"]["out"]} unless `single document`
   9. do `core`.`GenerateDocument` with {path: ctx["path"], document: ctx["document"], out: ctx["query"]["out"]} when `single document`
