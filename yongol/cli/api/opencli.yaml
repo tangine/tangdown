@@ -2,7 +2,7 @@ opencliVersion: 1.0.0-alpha.16
 info:
   title: TANGO
   binary: tango
-  version: "0.10.0"
+  version: "1.0.0"
   summary: Check TANGO documents, generate Go code and work with TANGEUL streams
 commands:
   tango check:
