@@ -1,24 +1,24 @@
-tango
+tangdown
 Copyright (c) 2026 park-jun-woo
 
 This product is licensed under the MIT License. See the LICENSE file for the
 full license text.
 
-Origin: this code was split out of the toulmin repository
-(https://github.com/park-jun-woo/toulmin, commit 8e227d1, MIT License,
-same author). It depends on toulmin as a Go module rather than copying it.
+Origin: this code was split out of the tangine repository
+(https://github.com/park-jun-woo/tangine, commit 8e227d1, MIT License,
+same author). It depends on tangine as a Go module rather than copying it.
 
 ================================================================================
 This product includes software developed by third parties.
 ================================================================================
 
 The following third-party Go modules are compiled into / linked with the
-`tango` binary and library:
+`tangdown` binary and library:
 
-* github.com/toulminhq/toulmin/go  v1.0.0
+* github.com/tangine/tangine/go  v1.0.0
     License:     MIT
     Copyright:   Copyright (c) 2026 park-jun-woo
-    URL:         https://github.com/park-jun-woo/toulmin
+    URL:         https://github.com/park-jun-woo/tangine
 
 * github.com/geul-org/gogeul
     License:     CC0 1.0 Universal (public domain dedication)

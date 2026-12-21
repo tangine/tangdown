@@ -1,25 +1,25 @@
 opencliVersion: 1.0.0-alpha.16
 info:
-  title: TANGO
-  binary: tango
+  title: TANGDOWN
+  binary: tangdown
   version: "1.0.1"
-  summary: Check and translate TANGO documents, generate Go code and work with TANGEUL streams
+  summary: Check and translate TANGDOWN documents, generate Go code and work with TANGEUL streams
 commands:
-  tango check:
+  tangdown check:
     kind: group
-    summary: Check TANGO documents or Go host functions
-  tango check md:
+    summary: Check TANGDOWN documents or Go host functions
+  tangdown check md:
     kind: action
     summary: Check one document or every package under a directory
     description: Check a .md or .geul file, or a directory tree with package and host bindings. A .tgignore in the root can exclude directories.
     args:
       - {name: path, type: string, required: true}
-  tango check custom:
+  tangdown check custom:
     kind: action
     summary: Check Go rule and do functions against the host contract
     args:
       - {name: path, type: string}
-  tango gen:
+  tangdown gen:
     kind: action
     summary: Check documents before generating Go code
     description: Supply -t go and an output directory with -o. A .geul input may omit -o to print the generated code.
@@ -28,12 +28,12 @@ commands:
     flags:
       - {name: target, aliases: [t], type: string, required: true, choices: [{value: go}], summary: Target language}
       - {name: out, aliases: [o], type: string, summary: Output directory}
-  tango ast:
+  tangdown ast:
     kind: action
     summary: Print the AST of a .geul file as JSON
     args:
       - {name: path, type: string, required: true}
-  tango effects:
+  tangdown effects:
     kind: action
     summary: Show the static effects reachable from an endpoint
     description: Pass a .geul path and endpoint, or a single subject.endpoint with an optional search directory.
@@ -42,14 +42,14 @@ commands:
       - {name: endpoint, type: string}
     flags:
       - {name: dir, type: string, default: ".", summary: Directory containing the subject}
-  tango encode:
+  tangdown encode:
     kind: action
     summary: Encode Markdown as a .geul stream
     args:
       - {name: path, type: string, required: true}
     flags:
       - {name: out, aliases: [o], type: string, summary: Output file, description: Defaults to the input path with a .geul extension.}
-  tango decode:
+  tangdown decode:
     kind: action
     summary: Decode a .geul stream to Markdown
     args:
@@ -57,9 +57,9 @@ commands:
     flags:
       - {name: locale, type: string, choices: [{value: en}, {value: ko}], summary: Render in English or Korean instead of preserving the original text}
       - {name: out, aliases: [o], type: string, summary: Output file (default stdout)}
-  tango translate:
+  tangdown translate:
     kind: action
-    summary: Translate TANGO Markdown syntax directly between Korean and English
+    summary: Translate TANGDOWN Markdown syntax directly between Korean and English
     description: Detect the language in each Markdown file. Preserve identifiers and prose. A single file defaults to stdout. A directory requires -o with a new directory outside the input. Existing files are never overwritten.
     args:
       - {name: path, type: string, required: true}

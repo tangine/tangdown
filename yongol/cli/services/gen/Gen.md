@@ -1,20 +1,20 @@
-## tango:주제
+## tangdown:주제
 
 - 이 문서는 `gen` 의 `Gen` 이다
 
-## tango:참조
+## tangdown:참조
 
-- `core` 는 `tango/check` 에서 참조한다
-- `expression` 는 `tangostd/expression` 에서 참조한다
+- `core` 는 `tangdown/check` 에서 참조한다
+- `expression` 는 `tangstd/expression` 에서 참조한다
 
-## tango:규칙
+## tangdown:규칙
 
 - `directory present` 는 {value: 맥락["directory"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
 - `markdown extension` 는 {value: 맥락["extension"], target: ".md"} 을 기준으로 하는 `expression`.`Equals` 쓰는 규칙이다
 - `not markdown` 는 {value: 맥락["extension"], target: ".md"} 을 기준으로 하는 `expression`.`NotEquals` 쓰는 규칙이다
 - `diagnostics contain errors` 는 {value: 맥락["failed"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
 
-## tango:사안
+## tangdown:사안
 
 - `package tree` 의 경우에
   1. `directory present` 는 일반 규칙이다
@@ -32,7 +32,7 @@
 - `invalid input` 의 경우에
   1. `diagnostics contain errors` 는 일반 규칙이다
 
-## tango:업무
+## tangdown:업무
 
 - `Gen` 를 한다면
   1. {path: 맥락["request"]["path"]} 로 `core`.`InspectPath` 해서 {path: 맥락["path"], directory: 맥락["directory"], extension: 맥락["extension"]} 에 쓴다
