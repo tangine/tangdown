@@ -79,7 +79,17 @@ tango translate shop/Shipping.md --to en
 
 ## 빌드
 
-형제 모듈 `tangocore/go`를 사용해 빌드한 로컬 `yongl`로 이 저장소에서 다음 명령을 실행합니다. 생성 과정에서 산출물 디렉터리를 교체합니다.
+Go 1.27.5와 형제 모듈 `tangocore/go`를 사용해 빌드한 로컬 `yongl`이 필요합니다. `tango`, `tangocore`, `toulmin`, `tangostd`, `tangoweb` 저장소를 같은 상위 디렉터리에 둡니다.
+
+저장소 루트에서 명세를 검사할 때 Go가 로컬 함수 패키지를 찾도록 **상위 디렉터리**에서 워크스페이스를 구성합니다. 기존 `go.work`가 있으면 `go work init` 대신 `go work use`에 같은 경로를 전달합니다.
+
+```sh
+unset GOWORK
+go work init ./toulmin/go ./tangostd/go ./tangocore/go ./tangocore/go/pkg/gen/testdata/funcsmod
+cd tango
+```
+
+이제 `tango` 저장소에서 실행합니다. 생성 과정에서 산출물 디렉터리를 교체합니다. 생성된 모듈을 빌드하는 명령에만 `GOWORK=off`를 적용합니다.
 
 ```sh
 yongl check yongol
