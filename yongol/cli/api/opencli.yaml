@@ -2,8 +2,8 @@ opencliVersion: 1.0.0-alpha.16
 info:
   title: TANGO
   binary: tango
-  version: "1.0.0"
-  summary: Check TANGO documents, generate Go code and work with TANGEUL streams
+  version: "1.0.1"
+  summary: Check and translate TANGO documents, generate Go code and work with TANGEUL streams
 commands:
   tango check:
     kind: group
@@ -57,3 +57,12 @@ commands:
     flags:
       - {name: locale, type: string, choices: [{value: en}, {value: ko}], summary: Render in English or Korean instead of preserving the original text}
       - {name: out, aliases: [o], type: string, summary: Output file (default stdout)}
+  tango translate:
+    kind: action
+    summary: Translate TANGO Markdown syntax directly between Korean and English
+    description: Detect the language in each Markdown file. Preserve identifiers and prose. A single file defaults to stdout. A directory requires -o with a new directory outside the input. Existing files are never overwritten.
+    args:
+      - {name: path, type: string, required: true}
+    flags:
+      - {name: to, type: string, required: true, choices: [{value: ko}, {value: en}], summary: Target language (ko or en)}
+      - {name: out, aliases: [o], type: string, summary: New output file or directory}

@@ -39,3 +39,7 @@ features:
         path: tango decode
         desc: 원문을 복원하거나 지정 언어로 렌더링한다.
         public: true
+      - op: Translate
+        path: tango translate
+        desc: 마크다운의 식별자와 설명은 보존하고 TANGO 문법을 한국어나 영어로 바꾼다.
+        public: true

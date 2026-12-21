@@ -6,7 +6,7 @@
 |---|---|
 | [check](yongol/cli/services/check/) | 문서, 패키지 트리 또는 Go 호스트를 검사하고 결과를 보고합니다. |
 | [gen](yongol/cli/services/gen/) | 입력을 검증해 오류가 있으면 중단하고, 패키지 또는 스트림 생성 방식을 선택합니다. |
-| [codec](yongol/cli/services/codec/) | 인코딩과 디코딩, AST 검사, 엔드포인트별 효과 조회를 담당합니다. |
+| [codec](yongol/cli/services/codec/) | 한영 문법 번역, 인코딩과 디코딩, AST 검사, 엔드포인트별 효과 조회를 담당합니다. |
 
 형제 저장소 `tangocore`에는 언어 엔진과 문법 및 진단 참고 자료가 있습니다. 논리 경로 `tango/check`는 `github.com/toulminhq/tangocore/go/pkg/check`에 연결됩니다. 업무 판단은 이 저장소에서, 엔진 함수는 해당 패키지에서 편집합니다.
 
@@ -30,11 +30,18 @@ yongl gen yongol artifacts
 tango check md policy.md
 tango check custom ./internal
 tango gen policy.md -t go -o generated
+tango translate policy.md --to ko
+tango translate 정책.md --to en -o policy.en.md
+tango translate yongol/cli/services --to ko -o services-ko
 tango encode policy.md -o policy.geul
 tango decode policy.geul --locale ko
 tango ast policy.geul
 tango effects policy.geul endpoint
 ```
+
+`tango translate`는 각 파일의 언어를 자동으로 감지해 TANGO 문법만 바꿉니다. 식별자, 문자열 값, 일반 설명, 코드 예제는 그대로 둡니다. 문법의 띄어쓰기, 조사, 숫자 표기는 정규화될 수 있습니다. 변환한 마크다운을 다시 파싱해 원문과 구문 트리가 같은지 확인합니다. TANGEUL 스트림을 만들지 않습니다.
+
+단일 `.md` 파일은 기본적으로 표준 출력에 표시합니다. `-o`를 지정하면 새 파일로 저장합니다. 디렉터리는 입력 트리 밖에 있는 새 디렉터리를 `-o`로 지정하세요. 하위 경로를 보존하며 모든 `.md` 파일을 TANGO 문서로 처리합니다. 기존 파일과 디렉터리는 덮어쓰지 않습니다.
 
 Go 생성기는 마크다운, 디렉터리, 스트림을 입력으로 받습니다. `provides` 본문에 `do` 단계가 있는 문서는 아직 스트림 형식으로 인코딩할 수 없습니다.
 
