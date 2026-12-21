@@ -1,46 +1,46 @@
-## tango:Subject
+## tango:주제
 
-- this document is `Gen` of `gen`
+- 이 문서는 `gen` 의 `Gen` 이다
 
-## tango:See
+## tango:참조
 
-- see `core` from `tango/check`
-- see `expression` from `tangostd/expression`
+- `core` 는 `tango/check` 에서 참조한다
+- `expression` 는 `tangostd/expression` 에서 참조한다
 
-## tango:Rules
+## tango:규칙
 
-- `directory present` uses `expression`.`IsTrue` with {value: ctx["directory"]}
-- `markdown extension` uses `expression`.`Equals` with {value: ctx["extension"], target: ".md"}
-- `not markdown` uses `expression`.`NotEquals` with {value: ctx["extension"], target: ".md"}
-- `diagnostics contain errors` uses `expression`.`IsTrue` with {value: ctx["failed"]}
+- `directory present` 는 {value: 맥락["directory"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `markdown extension` 는 {value: 맥락["extension"], target: ".md"} 을 기준으로 하는 `expression`.`Equals` 쓰는 규칙이다
+- `not markdown` 는 {value: 맥락["extension"], target: ".md"} 을 기준으로 하는 `expression`.`NotEquals` 쓰는 규칙이다
+- `diagnostics contain errors` 는 {value: 맥락["failed"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
 
-## tango:Cases
+## tango:사안
 
-- in case of `package tree`
-  1. `directory present` is a general rule
+- `package tree` 의 경우에
+  1. `directory present` 는 일반 규칙이다
 
-- in case of `markdown package`
-  1. `markdown extension` is a general rule
-  2. `directory present` is an except rule
-  3. don't `markdown extension` when `directory present`
+- `markdown package` 의 경우에
+  1. `markdown extension` 는 일반 규칙이다
+  2. `directory present` 는 예외 규칙이다
+  3. `directory present` 면 `markdown extension` 무효다
 
-- in case of `single document`
-  1. `not markdown` is a general rule
-  2. `directory present` is an except rule
-  3. don't `not markdown` when `directory present`
+- `single document` 의 경우에
+  1. `not markdown` 는 일반 규칙이다
+  2. `directory present` 는 예외 규칙이다
+  3. `directory present` 면 `not markdown` 무효다
 
-- in case of `invalid input`
-  1. `diagnostics contain errors` is a general rule
+- `invalid input` 의 경우에
+  1. `diagnostics contain errors` 는 일반 규칙이다
 
-## tango:Provides
+## tango:업무
 
-- provides `Gen`
-  1. do `core`.`InspectPath` with {path: ctx["request"]["path"]} into {path: ctx["path"], directory: ctx["directory"], extension: ctx["extension"]}
-  2. do `core`.`ScanTree` with {path: ctx["path"]} into {diagnostics: ctx["diagnostics"]} when `package tree`
-  3. do `core`.`ScanPackage` with {path: ctx["path"]} into {diagnostics: ctx["diagnostics"]} when `markdown package`
-  4. do `core`.`ScanDocument` with {path: ctx["path"]} into {diagnostics: ctx["diagnostics"], document: ctx["document"]} when `single document`
-  5. do `core`.`FormatDiagnostics` with {diagnostics: ctx["diagnostics"]} into {lines: ctx["lines"], failed: ctx["failed"]}
-  6. do `core`.`RejectDiagnostics` with {lines: ctx["lines"]} when `invalid input`
-  7. do `core`.`ReportWarnings` with {lines: ctx["lines"]}
-  8. do `core`.`GeneratePackages` with {path: ctx["path"], directory: ctx["directory"], out: ctx["query"]["out"]} unless `single document`
-  9. do `core`.`GenerateDocument` with {path: ctx["path"], document: ctx["document"], out: ctx["query"]["out"]} when `single document`
+- `Gen` 를 한다면
+  1. {path: 맥락["request"]["path"]} 로 `core`.`InspectPath` 해서 {path: 맥락["path"], directory: 맥락["directory"], extension: 맥락["extension"]} 에 쓴다
+  2. `package tree` 면 {path: 맥락["path"]} 로 `core`.`ScanTree` 해서 {diagnostics: 맥락["diagnostics"]} 에 쓴다
+  3. `markdown package` 면 {path: 맥락["path"]} 로 `core`.`ScanPackage` 해서 {diagnostics: 맥락["diagnostics"]} 에 쓴다
+  4. `single document` 면 {path: 맥락["path"]} 로 `core`.`ScanDocument` 해서 {diagnostics: 맥락["diagnostics"], document: 맥락["document"]} 에 쓴다
+  5. {diagnostics: 맥락["diagnostics"]} 로 `core`.`FormatDiagnostics` 해서 {lines: 맥락["lines"], failed: 맥락["failed"]} 에 쓴다
+  6. `invalid input` 면 {lines: 맥락["lines"]} 로 `core`.`RejectDiagnostics` 한다
+  7. {lines: 맥락["lines"]} 로 `core`.`ReportWarnings` 한다
+  8. `single document` 가 아니면 {path: 맥락["path"], directory: 맥락["directory"], out: 맥락["query"]["out"]} 로 `core`.`GeneratePackages` 한다
+  9. `single document` 면 {path: 맥락["path"], document: 맥락["document"], out: 맥락["query"]["out"]} 로 `core`.`GenerateDocument` 한다

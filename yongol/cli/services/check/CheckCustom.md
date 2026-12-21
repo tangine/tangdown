@@ -1,30 +1,30 @@
-## tango:Subject
+## tango:주제
 
-- this document is `CheckCustom` of `check`
+- 이 문서는 `check` 의 `CheckCustom` 이다
 
-## tango:See
+## tango:참조
 
-- see `core` from `tango/check`
-- see `expression` from `tangostd/expression`
+- `core` 는 `tango/check` 에서 참조한다
+- `expression` 는 `tangostd/expression` 에서 참조한다
 
-## tango:Rules
+## tango:규칙
 
-- `folder missing` uses `expression`.`IsNotTrue` with {value: ctx["directory"]}
-- `checks above zero` uses `expression`.`IsGreaterThan` with {value: ctx["checks"], target: 0}
+- `folder missing` 는 {value: 맥락["directory"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `checks above zero` 는 {value: 맥락["checks"], target: 0} 을 기준으로 하는 `expression`.`IsGreaterThan` 쓰는 규칙이다
 
-## tango:Cases
+## tango:사안
 
-- in case of `invalid host path`
-  1. `folder missing` is a general rule
+- `invalid host path` 의 경우에
+  1. `folder missing` 는 일반 규칙이다
 
-- in case of `invalid host functions`
-  1. `checks above zero` is a general rule
+- `invalid host functions` 의 경우에
+  1. `checks above zero` 는 일반 규칙이다
 
-## tango:Provides
+## tango:업무
 
-- provides `CheckCustom`
-  1. do `core`.`InspectPath` with {path: ctx["request"]["path"]} into {path: ctx["path"], directory: ctx["directory"]}
-  2. do `core`.`RejectFile` with {path: ctx["path"]} when `invalid host path`
-  3. do `core`.`ScanCustom` with {path: ctx["path"]} into {diagnostics: ctx["diagnostics"]}
-  4. do `core`.`ReportCustom` with {diagnostics: ctx["diagnostics"]} into {checks: ctx["checks"]}
-  5. do `core`.`RejectCustom` with {path: ctx["path"], checks: ctx["checks"]} when `invalid host functions`
+- `CheckCustom` 를 한다면
+  1. {path: 맥락["request"]["path"]} 로 `core`.`InspectPath` 해서 {path: 맥락["path"], directory: 맥락["directory"]} 에 쓴다
+  2. `invalid host path` 면 {path: 맥락["path"]} 로 `core`.`RejectFile` 한다
+  3. {path: 맥락["path"]} 로 `core`.`ScanCustom` 해서 {diagnostics: 맥락["diagnostics"]} 에 쓴다
+  4. {diagnostics: 맥락["diagnostics"]} 로 `core`.`ReportCustom` 해서 {checks: 맥락["checks"]} 에 쓴다
+  5. `invalid host functions` 면 {path: 맥락["path"], checks: 맥락["checks"]} 로 `core`.`RejectCustom` 한다

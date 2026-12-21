@@ -1,13 +1,13 @@
-## tango:Subject
+## tango:주제
 
-- this document is `Effects` of `codec`
+- 이 문서는 `codec` 의 `Effects` 이다
 
-## tango:See
+## tango:참조
 
-- see `engine` from `tango/check`
+- `engine` 는 `tango/check` 에서 참조한다
 
-## tango:Provides
+## tango:업무
 
-- provides `Effects`
-  1. do `engine`.`EffectTarget` with {path: ctx["request"]["path"], endpoint: ctx["request"]["endpoint"], dir: ctx["query"]["dir"]} into {target: ctx["target"]}
-  2. do `engine`.`PrintEffects` with {target: ctx["target"]}
+- `Effects` 를 한다면
+  1. {path: 맥락["request"]["path"], endpoint: 맥락["request"]["endpoint"], dir: 맥락["query"]["dir"]} 로 `engine`.`EffectTarget` 해서 {target: 맥락["target"]} 에 쓴다
+  2. {target: 맥락["target"]} 로 `engine`.`PrintEffects` 한다

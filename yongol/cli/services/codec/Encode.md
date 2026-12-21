@@ -1,13 +1,13 @@
-## tango:Subject
+## tango:주제
 
-- this document is `Encode` of `codec`
+- 이 문서는 `codec` 의 `Encode` 이다
 
-## tango:See
+## tango:참조
 
-- see `engine` from `tango/check`
+- `engine` 는 `tango/check` 에서 참조한다
 
-## tango:Provides
+## tango:업무
 
-- provides `Encode`
-  1. do `engine`.`EncodeSurface` with {path: ctx["request"]["path"]} into {document: ctx["document"]}
-  2. do `engine`.`SaveDocument` with {document: ctx["document"], path: ctx["request"]["path"], out: ctx["query"]["out"]}
+- `Encode` 를 한다면
+  1. {path: 맥락["request"]["path"]} 로 `engine`.`EncodeSurface` 해서 {document: 맥락["document"]} 에 쓴다
+  2. {document: 맥락["document"], path: 맥락["request"]["path"], out: 맥락["query"]["out"]} 로 `engine`.`SaveDocument` 한다

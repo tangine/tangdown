@@ -1,35 +1,35 @@
-## tango:Subject
+## tango:주제
 
-- this document is `CheckMd` of `check`
+- 이 문서는 `check` 의 `CheckMd` 이다
 
-## tango:See
+## tango:참조
 
-- see `core` from `tango/check`
-- see `expression` from `tangostd/expression`
+- `core` 는 `tango/check` 에서 참조한다
+- `expression` 는 `tangostd/expression` 에서 참조한다
 
-## tango:Rules
+## tango:규칙
 
-- `directory present` uses `expression`.`IsTrue` with {value: ctx["directory"]}
-- `directory absent` uses `expression`.`IsNotTrue` with {value: ctx["directory"]}
-- `document errors` uses `expression`.`IsTrue` with {value: ctx["failed"]}
+- `directory present` 는 {value: 맥락["directory"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `directory absent` 는 {value: 맥락["directory"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
+- `document errors` 는 {value: 맥락["failed"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
 
-## tango:Cases
+## tango:사안
 
-- in case of `package tree`
-  1. `directory present` is a general rule
+- `package tree` 의 경우에
+  1. `directory present` 는 일반 규칙이다
 
-- in case of `single document`
-  1. `directory absent` is a general rule
+- `single document` 의 경우에
+  1. `directory absent` 는 일반 규칙이다
 
-- in case of `invalid documents`
-  1. `document errors` is a general rule
+- `invalid documents` 의 경우에
+  1. `document errors` 는 일반 규칙이다
 
-## tango:Provides
+## tango:업무
 
-- provides `CheckMd`
-  1. do `core`.`InspectPath` with {path: ctx["request"]["path"]} into {path: ctx["path"], directory: ctx["directory"]}
-  2. do `core`.`ScanTree` with {path: ctx["path"]} into {diagnostics: ctx["diagnostics"]} when `package tree`
-  3. do `core`.`ScanDocument` with {path: ctx["path"]} into {diagnostics: ctx["diagnostics"]} when `single document`
-  4. do `core`.`FormatDiagnostics` with {diagnostics: ctx["diagnostics"]} into {lines: ctx["lines"], failed: ctx["failed"]}
-  5. do `core`.`RejectDiagnostics` with {lines: ctx["lines"]} when `invalid documents`
-  6. do `core`.`ReportWarnings` with {lines: ctx["lines"], message: "ok"}
+- `CheckMd` 를 한다면
+  1. {path: 맥락["request"]["path"]} 로 `core`.`InspectPath` 해서 {path: 맥락["path"], directory: 맥락["directory"]} 에 쓴다
+  2. `package tree` 면 {path: 맥락["path"]} 로 `core`.`ScanTree` 해서 {diagnostics: 맥락["diagnostics"]} 에 쓴다
+  3. `single document` 면 {path: 맥락["path"]} 로 `core`.`ScanDocument` 해서 {diagnostics: 맥락["diagnostics"]} 에 쓴다
+  4. {diagnostics: 맥락["diagnostics"]} 로 `core`.`FormatDiagnostics` 해서 {lines: 맥락["lines"], failed: 맥락["failed"]} 에 쓴다
+  5. `invalid documents` 면 {lines: 맥락["lines"]} 로 `core`.`RejectDiagnostics` 한다
+  6. {lines: 맥락["lines"], message: "ok"} 로 `core`.`ReportWarnings` 한다

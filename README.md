@@ -1,5 +1,72 @@
 # TANGO CLI
 
+[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/toulminhq/tango/releases)
+
+TANGO는 **판단의 근거와 실행 순서를 마크다운에 쓰는 언어**입니다. 예를 들어 “3만 원 이상이면 무료배송이지만 착불 상품은 제외한다”라는 정책에서 금액은 근거이고 착불은 예외입니다. TANGO는 둘의 관계를 검사하고 실행 가능한 Go 코드를 생성합니다.
+
+[한국어 문법 설명서](문법.md) · [실제 CLI의 번역 업무](yongol/cli/services/codec/Translate.md) · [Toulmin 규칙 엔진](https://github.com/toulminhq/toulmin)
+
+## 주요 문법
+
+| 질문 | 작성 위치 | 무료배송 예시 |
+|---|---|---|
+| 어떤 값을 읽나? | `맥락` | `맥락["amount"]`와 `맥락["collect"]` |
+| 어떤 사실을 확인하나? | `## tango:규칙` | 금액이 기준 이상인가? 착불 상품인가? |
+| 어떻게 하나의 결론을 내리나? | `## tango:사안` | 금액을 충족해도 착불이면 무료배송을 적용하지 않는다. |
+| 결과에 따라 무엇을 하나? | `## tango:업무` | 무료배송 여부를 응답에 담는다. |
+| 여러 사안을 다시 판단해야 하나? | `## tango:시스템` | 관측 → 판정 → 행동 → 종료판정을 한 틱으로 반복한다. 무료배송처럼 한 번에 정할 수 있으면 생략한다. |
+
+## 실전 예제 · 무료배송 판정
+
+Go 모듈 루트에서 `shop` 디렉터리를 만들고 다음 내용을 `shop/Shipping.md`로 저장합니다. `amount`는 원 단위 정수이고 `collect`는 착불 여부입니다. 외부 함수는 `참조`에서 불러오고, 두 질문을 어떤 관계로 연결할지는 `사안`에서 정합니다.
+
+```md
+## tango:주제
+- 이 문서는 `shop` 의 `Shipping` 이다
+
+## tango:참조
+- `비교` 는 `tangostd/expression` 에서 참조한다
+- `응답` 은 `tangostd/response` 에서 참조한다
+
+## tango:규칙
+- `금액충족` 은 {value: 맥락["amount"], target: 30000} 을 기준으로 하는 `비교`.`IsAtLeast` 쓰는 규칙이다
+- `착불상품` 은 {value: 맥락["collect"]} 을 기준으로 하는 `비교`.`IsTrue` 쓰는 규칙이다
+
+## tango:사안
+- `무료배송` 의 경우에
+  1. `금액충족` 은 일반 규칙이다
+  2. `착불상품` 은 예외 규칙이다
+  3. `착불상품` 이면 `금액충족` 무효다
+
+## tango:업무
+- `Shipping` 을 한다면
+  1. `amount` 는 필수다
+  2. `collect` 는 필수다
+  3. `무료배송` 이면 {free: true} 로 `응답`.`JSON` 한다
+  4. `무료배송` 이 아니면 {free: false} 로 `응답`.`JSON` 한다
+```
+
+| 주문 금액 | 착불 | 무료배송 판정값 | 응답 본문 |
+|---:|:---:|---:|---|
+| 29,999원 | 아니요 | −1 | `{"free":false}` |
+| 30,000원 | 아니요 | +1 | `{"free":true}` |
+| 30,000원 | 예 | −1 | `{"free":false}` |
+| 50,000원 | 예 | −1 | `{"free":false}` |
+
+`착불상품`이 예외로 작동하는 이유는 사안의 2번에서 역할을 선언하고 3번에서 예외가 적용될 대상을 지정했기 때문입니다. 금액 기준만 바꾸려면 `금액충족`의 `target`을 수정하면 됩니다.
+
+Go 모듈에서 `tangostd/go/expression`과 `tangoweb/go/response`를 찾을 수 있는 환경에서 다음 명령을 실행하세요. 예제의 논리 경로 `tangostd/response`는 Go에서 `tangoweb/go/response`로 연결됩니다.
+
+```sh
+tango check md shop/Shipping.md
+tango gen shop/Shipping.md -t go -o generated
+tango translate shop/Shipping.md --to en
+```
+
+`check`는 명세를 검사하고 `gen`은 코드를 만듭니다. 표의 응답은 생성된 `Shipping` 함수를 각 입력으로 실행한 결과입니다. `translate`로 같은 논증을 영어 문법으로 읽어도 식별자 `무료배송`과 입력 키는 유지됩니다.
+
+## CLI 구성
+
 [용골](https://github.com/park-jun-woo/yongol)이 [yongol/](yongol/) 명세에서 CLI를 생성합니다. [OpenCLI 계약](yongol/cli/api/opencli.yaml)에 명령과 옵션을 정의하고 [기능 목록](yongol/cli/features.yaml)으로 명령과 TANGO 업무를 연결합니다.
 
 | 업무 | 역할 |

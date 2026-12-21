@@ -1,29 +1,29 @@
-## tango:Subject
+## tango:주제
 
-- this document is `Translate` of `codec`
+- 이 문서는 `codec` 의 `Translate` 이다
 
-## tango:See
+## tango:참조
 
-- see `engine` from `tango/check`
-- see `expression` from `tangostd/expression`
+- `engine` 는 `tango/check` 에서 참조한다
+- `expression` 는 `tangostd/expression` 에서 참조한다
 
-## tango:Rules
+## tango:규칙
 
-- `directory present` uses `expression`.`IsTrue` with {value: ctx["directory"]}
-- `directory absent` uses `expression`.`IsNotTrue` with {value: ctx["directory"]}
+- `directory present` 는 {value: 맥락["directory"]} 을 기준으로 하는 `expression`.`IsTrue` 쓰는 규칙이다
+- `directory absent` 는 {value: 맥락["directory"]} 을 기준으로 하는 `expression`.`IsNotTrue` 쓰는 규칙이다
 
-## tango:Cases
+## tango:사안
 
-- in case of `source tree`
-  1. `directory present` is a general rule
+- `source tree` 의 경우에
+  1. `directory present` 는 일반 규칙이다
 
-- in case of `single source`
-  1. `directory absent` is a general rule
+- `single source` 의 경우에
+  1. `directory absent` 는 일반 규칙이다
 
-## tango:Provides
+## tango:업무
 
-- provides `Translate`
-  1. do `engine`.`InspectPath` with {path: ctx["request"]["path"]} into {path: ctx["path"], directory: ctx["directory"]}
-  2. do `engine`.`TranslateTree` with {path: ctx["path"], to: ctx["query"]["to"], out: ctx["query"]["out"]} into {files: ctx["files"]} when `source tree`
-  3. do `engine`.`TranslateFile` with {path: ctx["path"], to: ctx["query"]["to"]} into {files: ctx["files"]} when `single source`
-  4. do `engine`.`WriteTranslation` with {files: ctx["files"], out: ctx["query"]["out"]}
+- `Translate` 를 한다면
+  1. {path: 맥락["request"]["path"]} 로 `engine`.`InspectPath` 해서 {path: 맥락["path"], directory: 맥락["directory"]} 에 쓴다
+  2. `source tree` 면 {path: 맥락["path"], to: 맥락["query"]["to"], out: 맥락["query"]["out"]} 로 `engine`.`TranslateTree` 해서 {files: 맥락["files"]} 에 쓴다
+  3. `single source` 면 {path: 맥락["path"], to: 맥락["query"]["to"]} 로 `engine`.`TranslateFile` 해서 {files: 맥락["files"]} 에 쓴다
+  4. {files: 맥락["files"], out: 맥락["query"]["out"]} 로 `engine`.`WriteTranslation` 한다
