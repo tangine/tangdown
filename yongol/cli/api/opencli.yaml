@@ -2,7 +2,7 @@ opencliVersion: 1.0.0-alpha.16
 info:
   title: TANGDOWN
   binary: tangdown
-  version: "1.0.1"
+  version: "1.0.2"
   summary: Check and translate TANGDOWN documents, generate Go code and work with TANGEUL streams
 commands:
   tangdown check:

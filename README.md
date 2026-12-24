@@ -1,6 +1,6 @@
 # TANGDOWN CLI
 
-[![version](https://img.shields.io/badge/version-v1.0.1-blue)](https://github.com/tangine/tangdown/releases)
+[![version](https://img.shields.io/badge/version-v1.0.2-blue)](https://github.com/tangine/tangdown/releases)
 
 TANGDOWN은 **판단의 근거와 실행 순서를 마크다운에 쓰는 언어**입니다. 예를 들어 “3만 원 이상이면 무료배송이지만 착불 상품은 제외한다”라는 정책에서 금액은 근거이고 착불은 예외입니다. TANGDOWN은 둘의 관계를 검사하고 실행 가능한 Go 코드를 생성합니다.
 
