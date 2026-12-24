@@ -70,7 +70,7 @@ Go 모듈 루트에서 `shop` 디렉터리를 만들고 다음 내용을 `shop/S
 
 `착불상품`이 예외로 작동하는 이유는 사안의 2번에서 역할을 선언하고 3번에서 예외가 적용될 대상을 지정했기 때문입니다. 금액 기준만 바꾸려면 `금액충족`의 `target`을 수정하면 됩니다.
 
-Go 모듈에서 `tangstd/go/expression`과 `tangweb/go/response`를 찾을 수 있는 환경에서 다음 명령을 실행하세요. 예제의 논리 경로 `tangstd/response`는 Go에서 `tangweb/go/response`로 연결됩니다.
+Go 모듈에서 `tangstd/go/pkg/expression`과 `tangweb/go/pkg/response`를 찾을 수 있는 환경에서 다음 명령을 실행하세요. 예제의 논리 경로 `tangstd/response`는 Go에서 `tangweb/go/pkg/response`로 연결됩니다.
 
 ```sh
 tangdown check md shop/Shipping.md
