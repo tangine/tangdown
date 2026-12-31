@@ -148,7 +148,7 @@ Go 생성기는 마크다운, 디렉터리, 스트림을 입력으로 받습니�
 
 ## 라이선스
 
-MIT. [LICENSE](LICENSE)와 [NOTICE](NOTICE)를 참조하세요.
+MITNC-1.1. [LICENSE](LICENSE)와 [NOTICE](NOTICE)를 참조하세요.
 
 ## 추상 사안
 
